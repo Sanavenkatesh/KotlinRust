@@ -1,14 +1,23 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+use jni::objects::JObject;
+use jni::sys::jdouble;
+use jni::EnvUnowned;
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_sanavenkat_kotlinrust_NativeCalculator_add(
+    _env: EnvUnowned,
+    _this: JObject,
+    a: jdouble,
+    b: jdouble,
+) -> jdouble {
+    a + b
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_sanavenkat_kotlinrust_NativeCalculator_subtract(
+    _env: EnvUnowned,
+    _this: JObject,
+    a: jdouble,
+    b: jdouble,
+) -> jdouble {
+    a - b
 }
